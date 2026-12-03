@@ -1,0 +1,70 @@
+name: Build Katarina Art Studio for Windows
+
+on:
+  push:
+    branches:
+      - feature/studio-tool-drawer-ui
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows-installer:
+    runs-on: windows-latest
+    steps:
+      - name: Get source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install desktop build tools
+        run: npm install --no-audit --no-fund
+      - name: Build installer and portable app
+        run: npm run dist:win
+      - name: Keep build files as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Katarina-Art-Studio-Windows
+          path: dist/*.exe
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload Windows files to a draft release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ananas-v1.0.1
+          name: 🍍 Ананасовая палитра — Katarina Art Studio v1.0.1
+          body: |
+            ## 🍍 Ананасовая палитра — первый настольный выпуск Katarina Art Studio
+
+            Добро пожаловать в яркую творческую мастерскую Катарина!
+
+            **Возможности студии**
+            - Цифровое рисование: кисти, карандаши, перья и ластик.
+            - Настройка толщины и прозрачности инструментов.
+            - Работа со слоями и отмена/повтор действий.
+            - Смешивание двух цветов и собственная палитра.
+            - Холсты разных форматов.
+            - Сохранение проектов и экспорт PNG/JPG.
+
+            **Загрузки Windows**
+            - Katarina Art Studio Setup 1.0.0.exe — обычная установка с ярлыком.
+            - Katarina Art Studio 1.0.0.exe — переносимая версия без установки.
+
+            Сайт: https://ludmilaharitonova721-commits.github.io/katarina-art-studio/
+            Репозиторий: https://github.com/ludmilaharitonova721-commits/katarina-art-studio
+
+            Это первый предварительный настольный выпуск. Пожалуйста, сообщайте об ошибках через Issues репозитория.
+
+            **Теги:** #KatarinaArtStudio #AnanasEdition #digitalart #drawing #creative #artstudio #Windows #Electron #PWA
+          draft: true
+          prerelease: true
+          generate_release_notes: false
+          files: dist/*.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish release after assets are uploaded
+        run: gh release edit ananas-v1.0.1 --draft=false --prerelease
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
