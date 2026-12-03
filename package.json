@@ -1,6 +1,6 @@
 {
   "name": "katarina-art-studio",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "private": true,
   "description": "Katarina Art Studio desktop application",
   "main": "desktop/main.cjs",
