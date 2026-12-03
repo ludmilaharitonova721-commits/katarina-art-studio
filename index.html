@@ -1,134 +1,95 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#3a2817">
-  <title>Мастерская Юного Художника</title>
-  <style>
-    :root { color-scheme: dark; font-family: Georgia, serif; background: #2b1d10; color: #f4e8d0; }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; }
-    #app { min-height: 100vh; display: flex; flex-direction: column; background: linear-gradient(#3a2817, #2b1d10); }
-    .toolbar, .bottombar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 12px; background: #3a2817; border-color: #1a0f07; }
-    .toolbar { border-bottom: 2px solid #1a0f07; }
-    .bottombar { border-top: 2px solid #1a0f07; }
-    .logo { color: #f4c97a; font-size: 18px; font-weight: bold; white-space: nowrap; margin-right: auto; }
-    .group { display: flex; align-items: center; gap: 5px; padding: 5px 8px; border: 1px solid #6b4a2b; border-radius: 7px; background: #291b10; }
-    button, select, input { font: inherit; }
-    button, select { color: #f4e8d0; background: #4a3422; border: 1px solid #6b4a2b; border-radius: 5px; padding: 6px 9px; }
-    button { cursor: pointer; }
-    button:hover { background: #70502f; }
-    button.active { color: #2b1d10; background: #f4c97a; font-weight: bold; }
-    input[type="range"] { width: 90px; accent-color: #f4c97a; }
-    .workspace { position: relative; flex: 1; min-height: 300px; display: grid; place-items: center; overflow: hidden; padding: 20px; background: repeating-linear-gradient(90deg, #3a2817 0 40px, #352414 40px 80px); }
-    .easel { position: relative; width: min(100%, 1100px); height: min(100%, 760px); min-height: 240px; border: 8px solid #4a3422; outline: 2px solid #1a0f07; box-shadow: 0 10px 40px #000b; background: #f8f3e6; }
-    #paperCanvas, #artCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-    #paperCanvas { pointer-events: none; }
-    #artCanvas { touch-action: none; cursor: crosshair; }
-    .palette { display: flex; flex-wrap: wrap; gap: 4px; max-width: 290px; }
-    .swatch { width: 22px; height: 22px; padding: 0; border: 2px solid #f4e8d0; }
-    .swatch[aria-pressed="true"] { outline: 2px solid #f4c97a; outline-offset: 1px; }
-    #customColor { width: 34px; height: 34px; padding: 2px; }
-    .hint { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); padding: 7px 13px; border-radius: 20px; background: #000b; color: #f4c97a; opacity: 0; transition: opacity .2s; pointer-events: none; }
-    .hint.show { opacity: 1; }
-    @media (max-width: 700px) { .toolbar, .bottombar { gap: 5px; padding: 7px; } .logo { width: 100%; } .group { padding: 4px; } button, select { padding: 5px; font-size: 12px; } .palette { max-width: 180px; } .swatch { width: 18px; height: 18px; } input[type="range"] { width: 65px; } .workspace { padding: 12px; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#34251d">
+<title>Мастерская Юного Художника</title>
+<style>
+:root{color-scheme:dark;--bg:#29211c;--panel:#382b23;--panel2:#46352a;--line:#70543d;--gold:#e9c48a;--cream:#f5ead7;--muted:#c6b49e;font-family:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);min-height:100vh}button,select,input{font:inherit}button,select{color:var(--cream);background:#514032;border:1px solid var(--line);border-radius:8px;padding:8px 11px}button{cursor:pointer;transition:background .15s,transform .15s}button:hover{background:#72563d}button:active{transform:translateY(1px)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.app{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% -20%,#594330 0,#29211c 62%)}header{padding:12px 16px 10px;border-bottom:1px solid #6b5039;background:#30241d;box-shadow:0 3px 15px #0004}.brandrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:22px;color:var(--gold);font-weight:bold;margin-right:auto}.subtitle{font:12px Arial,sans-serif;color:var(--muted);letter-spacing:.08em}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.group{display:flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid #614a36;border-radius:9px;background:#261d18;font-size:13px}.group label{white-space:nowrap}.group select{max-width:190px;padding:6px}.tool.active,.active{background:var(--gold);color:#302116;border-color:var(--gold);font-weight:bold}input[type=range]{width:92px;accent-color:var(--gold)}output{min-width:28px;text-align:right;color:var(--gold);font:12px Arial,sans-serif}.workspace{position:relative;flex:1;min-height:360px;display:grid;place-items:center;padding:22px;overflow:hidden;background:repeating-linear-gradient(90deg,#34271f 0 42px,#30241d 42px 84px)}.easel{position:relative;width:min(100%,1120px);height:clamp(340px,68vh,790px);border:10px solid #5b422e;border-radius:3px;box-shadow:0 15px 45px #0009,0 0 0 2px #1b120d;background:#f8f3e8;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#paperCanvas{pointer-events:none}#artCanvas{touch-action:none;cursor:crosshair}.bottom{padding:10px 14px 14px;background:#30241d;border-top:1px solid #6b5039;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.palette{display:flex;gap:5px;flex-wrap:wrap;max-width:340px}.swatch{width:23px;height:23px;padding:0;border:2px solid #e9ddca;border-radius:50%}.swatch[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:2px}.colorinput{width:34px;height:34px;padding:2px}.materials{padding:10px 16px 12px;background:#392c23;border-bottom:1px solid #634a35}.sectionhead{display:flex;align-items:center;gap:10px;margin-bottom:8px}.sectionhead strong{color:var(--gold);font-size:14px}.sectionhead span{color:var(--muted);font:11px Arial,sans-serif}.material-grid{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 7px;scrollbar-color:#806144 #30241d}.material{min-width:108px;text-align:left;padding:8px 10px;background:#2c211b;border:1px solid #674d37}.material b{display:block;font-size:13px}.material small{display:block;color:#c7b39a;font:10px Arial,sans-serif;margin-top:3px}.material.active{background:#e9c48a;color:#2c211b;border-color:#f4d9a9}.material.active small{color:#5b4129}.hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);padding:8px 14px;border-radius:20px;background:#1e1713eF;color:var(--gold);font:13px Arial,sans-serif;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}.hint.show{opacity:1}.tip{font:11px Arial,sans-serif;color:#c5b39d;margin-left:auto}.separator{height:28px;border-left:1px solid #654b35}
+@media(max-width:720px){header{padding:10px}.brand{font-size:19px}.subtitle{width:100%}.toolbar{gap:5px}.group{padding:5px 7px;font-size:12px}.group select{max-width:145px}button,select{padding:7px 8px;font-size:12px}.workspace{padding:10px;min-height:350px}.easel{height:62vh;min-height:330px;border-width:6px}.bottom{padding:8px;gap:7px}.palette{max-width:100%;order:3}.material{min-width:100px}.tip{width:100%;margin:0}.sectionhead span{font-size:10px}}
+</style>
 </head>
-<body>
-<div id="app">
-  <header class="toolbar">
-    <div class="logo">🎨 Мастерская</div>
-    <div class="group" aria-label="Инструмент">
-      <button class="tool active" data-tool="brush" type="button">🖌️ Кисть</button>
-      <button class="tool" data-tool="eraser" type="button">Ластик</button>
-    </div>
-    <label class="group">Материал
-      <select id="material"><option value="pencil">Карандаш</option><option value="charcoal">Уголь</option><option value="watercolor">Акварель</option><option value="brush">Мягкая кисть</option></select>
-    </label>
-    <label class="group">Размер <input id="size" type="range" min="1" max="80" value="8"><output id="sizeVal">8</output></label>
-    <label class="group">Бумага
-      <select id="paper"><option value="#fdfcf7">Белая</option><option value="#f8f3e6" selected>Акварельная</option><option value="#efe6d0">Холст</option><option value="#c9a876">Крафт</option></select>
-    </label>
-    <div class="group">
-      <button id="undo" type="button" title="Отменить (Ctrl+Z)">↶ Назад</button>
-      <button id="redo" type="button" title="Повторить (Ctrl+Y)">↷ Вперёд</button>
-      <button id="clear" type="button">🗑️ Очистить</button>
-      <button id="save" type="button">💾 Сохранить</button>
-    </div>
-  </header>
-  <main class="workspace" id="workspace">
-    <div class="easel" id="easel"><canvas id="paperCanvas"></canvas><canvas id="artCanvas" aria-label="Холст для рисования"></canvas></div>
-    <div class="hint" id="hint" role="status" aria-live="polite"></div>
-  </main>
-  <footer class="bottombar">
-    <label class="group">Цвет <input id="customColor" type="color" value="#2b1d10"></label>
-    <div class="palette" id="palette" aria-label="Палитра цветов"></div>
-    <label class="group">Непрозрачность <input id="opacity" type="range" min="5" max="100" value="80"><output id="opacityVal">80%</output></label>
-  </footer>
-</div>
+<body><div class="app">
+<header>
+ <div class="brandrow"><div class="brand">🎨 Мастерская Юного Художника</div><div class="subtitle">ТВОЯ МАЛЕНЬКАЯ БОЛЬШАЯ ХУДОЖЕСТВЕННАЯ СТУДИЯ</div></div>
+ <div class="toolbar">
+  <div class="group" aria-label="Инструменты"><button class="tool active" data-tool="brush" type="button">🖌 Кисть</button><button class="tool" data-tool="eraser" type="button">Ластик</button></div>
+  <label class="group">Холст <select id="surface"><option value="canvas">Льняной холст</option><option value="watercolor">Акварельная бумага</option><option value="coldpress">Холодное прессование</option><option value="smooth">Гладкая бумага</option><option value="toned">Тонированная бумага</option><option value="kraft">Крафт</option><option value="black">Чёрная бумага</option></select></label>
+  <label class="group">Размер <input id="size" type="range" min="1" max="90" value="9"><output id="sizeVal">9</output></label>
+  <label class="group">Сила <input id="opacity" type="range" min="5" max="100" value="85"><output id="opacityVal">85%</output></label>
+  <button id="undo" type="button" title="Ctrl+Z">↶ Назад</button><button id="redo" type="button" title="Ctrl+Y">↷ Повтор</button><button id="clear" type="button">Очистить</button><button id="save" type="button">💾 PNG</button>
+ </div>
+</header>
+<section class="materials"><div class="sectionhead"><strong>Выбери художественный материал</strong><span>У каждого — свой характер и фактура</span></div><div class="material-grid" id="materials">
+ <button class="material active" data-material="oil"><b>🖼 Масло</b><small>густые живые мазки</small></button>
+ <button class="material" data-material="watercolor"><b>💧 Акварель</b><small>прозрачные заливки</small></button>
+ <button class="material" data-material="ink"><b>✒ Тушь</b><small>чёткая линия пера</small></button>
+ <button class="material" data-material="gouache"><b>🎨 Гуашь</b><small>матовая укрывистость</small></button>
+ <button class="material" data-material="acrylic"><b>🌈 Акрил</b><small>плотный яркий слой</small></button>
+ <button class="material" data-material="chalk"><b>☁ Мел</b><small>мягкий пудровый след</small></button>
+ <button class="material" data-material="pastel"><b>🪻 Пастель</b><small>бархатный пигмент</small></button>
+ <button class="material" data-material="pencil"><b>✏ Карандаш</b><small>тонкий штрих</small></button>
+ <button class="material" data-material="charcoal"><b>🖤 Уголь</b><small>дымчатая линия</small></button>
+ <button class="material" data-material="graphite"><b>◇ Графит</b><small>точный тон</small></button>
+</div></section>
+<main class="workspace"><div class="easel" id="easel"><canvas id="paperCanvas"></canvas><canvas id="artCanvas" aria-label="Холст для рисования пальцем, мышью или стилусом"></canvas></div><div class="hint" id="hint" role="status" aria-live="polite"></div></main>
+<footer class="bottom">
+ <label class="group">Цвет <input class="colorinput" id="customColor" type="color" value="#40352d"></label>
+ <div class="palette" id="palette" aria-label="Палитра цветов"></div>
+ <div class="separator"></div><span class="tip">Стилус: нажим и наклон пера • Ctrl+Z отмена • Ctrl+Shift+Z повтор</span>
+</footer></div>
 <script>
 (() => {
-  'use strict';
-  const art = document.getElementById('artCanvas');
-  const paper = document.getElementById('paperCanvas');
-  const artCtx = art.getContext('2d');
-  const paperCtx = paper.getContext('2d');
-  const easel = document.getElementById('easel');
-  const colors = ['#000000','#2b1d10','#7a5a3a','#ffffff','#c9a876','#c0392b','#e74c3c','#f39c12','#f1c40f','#27ae60','#2ecc71','#2980b9','#3498db','#8e44ad','#9b59b6'];
-  const $ = id => document.getElementById(id);
-  let color = '#2b1d10', tool = 'brush', drawing = false, previous = null;
-  let history = [], redo = [], hintTimer;
-  const maxHistory = 30;
-  function tell(message) { const h = $('hint'); h.textContent = message; h.classList.add('show'); clearTimeout(hintTimer); hintTimer = setTimeout(() => h.classList.remove('show'), 1700); }
-  function saveState() { try { history.push(artCtx.getImageData(0, 0, art.width, art.height)); if (history.length > maxHistory) history.shift(); redo = []; } catch (error) { tell('Не удалось сохранить шаг отмены'); } }
-  function resize() {
-    const rect = easel.getBoundingClientRect();
-    const width = Math.max(1, Math.round(rect.width));
-    const height = Math.max(1, Math.round(rect.height));
-    if (art.width === width && art.height === height) return;
-    const snapshot = document.createElement('canvas'); snapshot.width = art.width || width; snapshot.height = art.height || height;
-    if (art.width && art.height) snapshot.getContext('2d').drawImage(art, 0, 0);
-    art.width = paper.width = width; art.height = paper.height = height;
-    artCtx.drawImage(snapshot, 0, 0, width, height);
-    paperCtx.fillStyle = $('paper').value; paperCtx.fillRect(0, 0, width, height);
-    // Canvas pixels are resampled on resize; old undo snapshots have incompatible dimensions.
-    history = []; redo = [];
-  }
-  new ResizeObserver(resize).observe(easel);
-  function setColor(value) {
-    color = value; $('customColor').value = value;
-    document.querySelectorAll('.swatch').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.color === value)));
-  }
-  colors.forEach(value => { const button = document.createElement('button'); button.type = 'button'; button.className = 'swatch'; button.dataset.color = value; button.style.backgroundColor = value; button.setAttribute('aria-label', `Цвет ${value}`); button.setAttribute('aria-pressed', 'false'); button.addEventListener('click', () => setColor(value)); $('palette').appendChild(button); });
-  $('customColor').addEventListener('input', event => setColor(event.target.value));
-  document.querySelectorAll('.tool').forEach(button => button.addEventListener('click', () => { document.querySelectorAll('.tool').forEach(item => item.classList.toggle('active', item === button)); tool = button.dataset.tool; }));
-  $('size').addEventListener('input', event => $('sizeVal').value = event.target.value);
-  $('opacity').addEventListener('input', event => $('opacityVal').value = `${event.target.value}%`);
-  $('paper').addEventListener('change', () => { paperCtx.fillStyle = $('paper').value; paperCtx.fillRect(0, 0, paper.width, paper.height); });
-  function position(event) { const rect = art.getBoundingClientRect(); return { x: (event.clientX - rect.left) * art.width / rect.width, y: (event.clientY - rect.top) * art.height / rect.height }; }
-  function start(event) { if (event.button !== undefined && event.button !== 0) return; event.preventDefault(); art.setPointerCapture(event.pointerId); drawing = true; saveState(); previous = position(event); artCtx.beginPath(); artCtx.moveTo(previous.x, previous.y); artCtx.lineTo(previous.x + 0.01, previous.y + 0.01); paint(event.pointerType === 'pen' ? event.pressure : 0.5); }
-  function paint(rawPressure = 0.5) {
-    const material = $('material').value;
-    const pressure = tool === 'eraser' ? 1 : Math.max(0.25, Math.min(1, rawPressure || 0.5));
-    artCtx.save(); artCtx.globalCompositeOperation = tool === 'eraser' ? 'destination-out' : (material === 'pencil' || material === 'charcoal' || material === 'watercolor' ? 'multiply' : 'source-over');
-    artCtx.globalAlpha = Number($('opacity').value) / 100 * (material === 'watercolor' ? 0.22 : material === 'pencil' ? 0.55 : 1) * pressure;
-    artCtx.strokeStyle = tool === 'eraser' ? '#000' : color; artCtx.fillStyle = artCtx.strokeStyle;
-    artCtx.lineWidth = Number($('size').value) * (material === 'watercolor' ? 1.8 : 1) * pressure; artCtx.lineCap = 'round'; artCtx.lineJoin = 'round'; artCtx.stroke();
-    if (previous) { artCtx.beginPath(); artCtx.arc(previous.x, previous.y, artCtx.lineWidth / 2, 0, Math.PI * 2); artCtx.fill(); }
-    artCtx.restore();
-  }
-  art.addEventListener('pointerdown', start);
-  art.addEventListener('pointermove', event => { if (!drawing) return; event.preventDefault(); const next = position(event); artCtx.beginPath(); artCtx.moveTo(previous.x, previous.y); artCtx.lineTo(next.x, next.y); previous = next; paint(event.pointerType === 'pen' ? event.pressure : 0.5); });
-  function end(event) { if (!drawing) return; drawing = false; previous = null; if (event && art.hasPointerCapture(event.pointerId)) art.releasePointerCapture(event.pointerId); }
-  art.addEventListener('pointerup', end); art.addEventListener('pointercancel', end); art.addEventListener('lostpointercapture', () => { drawing = false; previous = null; });
-  $('undo').addEventListener('click', () => { if (!history.length) return; redo.push(artCtx.getImageData(0, 0, art.width, art.height)); artCtx.putImageData(history.pop(), 0, 0); });
-  $('redo').addEventListener('click', () => { if (!redo.length) return; history.push(artCtx.getImageData(0, 0, art.width, art.height)); artCtx.putImageData(redo.pop(), 0, 0); });
-  document.addEventListener('keydown', event => { const target = event.target; if (target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement) return; if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') { event.preventDefault(); $(event.shiftKey ? 'redo' : 'undo').click(); } else if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'y') { event.preventDefault(); $('redo').click(); } });
-  $('clear').addEventListener('click', () => { if (!confirm('Очистить рисунок?')) return; saveState(); artCtx.clearRect(0, 0, art.width, art.height); tell('Холст очищен'); });
-  $('save').addEventListener('click', () => { const output = document.createElement('canvas'); output.width = art.width; output.height = art.height; const ctx = output.getContext('2d'); ctx.drawImage(paper, 0, 0); ctx.drawImage(art, 0, 0); output.toBlob(blob => { if (!blob) { tell('Не удалось создать PNG'); return; } const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = `моя-картина-${new Date().toISOString().slice(0, 10)}.png`; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); tell('Картина сохранена'); }, 'image/png'); });
-  resize(); setColor(color); tell('Добро пожаловать в мастерскую!');
+'use strict';
+const art=document.getElementById('artCanvas'), paper=document.getElementById('paperCanvas'), ctx=art.getContext('2d'), pctx=paper.getContext('2d'), easel=document.getElementById('easel');
+const $=id=>document.getElementById(id);
+const palette=['#1d1a18','#40352d','#76543b','#c49a6c','#f5eee0','#ffffff','#9d2927','#e45b3e','#ed9b32','#e8c84b','#68864a','#2c806b','#397b9c','#5d6fa4','#8060a0','#c17c9a','#e8a7a0'];
+const surfaces={
+ canvas:{bg:'#e8d5b6',grain:0.16,texture:'canvas'},watercolor:{bg:'#fbf8ef',grain:.26,texture:'paper'},coldpress:{bg:'#f7f1e4',grain:.38,texture:'rough'},smooth:{bg:'#fffdf8',grain:.06,texture:'smooth'},toned:{bg:'#c8ad86',grain:.17,texture:'paper'},kraft:{bg:'#b78c5e',grain:.2,texture:'paper'},black:{bg:'#242321',grain:.12,texture:'paper'}
+};
+const materialInfo={
+ oil:{surface:'canvas',alpha:1,width:1.18},watercolor:{surface:'watercolor',alpha:.24,width:1.9},ink:{surface:'smooth',alpha:1,width:.9},gouache:{surface:'coldpress',alpha:.92,width:1.12},acrylic:{surface:'canvas',alpha:1,width:1.05},chalk:{surface:'black',alpha:.62,width:1.5},pastel:{surface:'toned',alpha:.76,width:1.45},pencil:{surface:'smooth',alpha:.7,width:.55},charcoal:{surface:'toned',alpha:.72,width:1.35},graphite:{surface:'smooth',alpha:.82,width:.62}
+};
+let color='#40352d',tool='brush',material='oil',drawing=false,prev=null,history=[],redo=[],hintTimer=0,lastPoint=null;
+const maxHistory=35;
+function tell(msg){const h=$('hint');h.textContent=msg;h.classList.add('show');clearTimeout(hintTimer);hintTimer=setTimeout(()=>h.classList.remove('show'),1800)}
+function snapshot(){try{history.push(ctx.getImageData(0,0,art.width,art.height));if(history.length>maxHistory)history.shift();redo=[]}catch(e){tell('Не удалось сохранить шаг отмены')}}
+function resize(){const r=easel.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));if(art.width===w&&art.height===h)return;const old=document.createElement('canvas');old.width=art.width||w;old.height=art.height||h;if(art.width&&art.height)old.getContext('2d').drawImage(art,0,0);art.width=paper.width=w;art.height=paper.height=h;ctx.setTransform(dpr,0,0,dpr,0,0);pctx.setTransform(dpr,0,0,dpr,0,0);ctx.drawImage(old,0,0,w,h,0,0,r.width,r.height);paintPaper();history=[];redo=[]}
+function paintPaper(){const r=easel.getBoundingClientRect(),s=surfaces[$('surface').value];pctx.save();pctx.setTransform(1,0,0,1,0,0);pctx.fillStyle=s.bg;pctx.fillRect(0,0,paper.width,paper.height);const count=Math.round(paper.width*paper.height/1450*s.grain);for(let i=0;i<count;i++){const x=Math.random()*paper.width,y=Math.random()*paper.height,a=Math.random()*.11;pctx.fillStyle=Math.random()>.5?'rgba(90,65,40,'+a+')':'rgba(255,255,255,'+a+')';const n=Math.random()*(s.texture==='rough'?3:2)+.4;pctx.fillRect(x,y,n,n)}if(s.texture==='canvas'){pctx.strokeStyle='rgba(105,78,48,.09)';pctx.lineWidth=1;for(let x=0;x<paper.width;x+=5){pctx.beginPath();pctx.moveTo(x,0);pctx.lineTo(x,paper.height);pctx.stroke()}for(let y=0;y<paper.height;y+=5){pctx.beginPath();pctx.moveTo(0,y);pctx.lineTo(paper.width,y);pctx.stroke()}}pctx.restore()}
+function setSurface(value){$('surface').value=value;paintPaper()}
+function setColor(v){color=v;$('customColor').value=v;document.querySelectorAll('.swatch').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.color===v)))}
+palette.forEach(v=>{const b=document.createElement('button');b.type='button';b.className='swatch';b.dataset.color=v;b.style.background=v;b.setAttribute('aria-label','Цвет '+v);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>setColor(v));$('palette').appendChild(b)});
+$('customColor').addEventListener('input',e=>setColor(e.target.value));
+function chooseMaterial(name){material=name;document.querySelectorAll('.material').forEach(b=>b.classList.toggle('active',b.dataset.material===name));setSurface(materialInfo[name].surface);tell('Материал: '+document.querySelector('[data-material="'+name+'"] b').textContent)}
+document.querySelectorAll('.material').forEach(b=>b.addEventListener('click',()=>chooseMaterial(b.dataset.material)));
+$('surface').addEventListener('change',()=>{paintPaper();tell('Новая фактура холста')});
+document.querySelectorAll('.tool').forEach(b=>b.addEventListener('click',()=>{tool=b.dataset.tool;document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('active',x===b))}));
+$('size').addEventListener('input',e=>$('sizeVal').value=e.target.value);$('opacity').addEventListener('input',e=>$('opacityVal').value=e.target.value+'%');
+function point(e){const r=art.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top,pressure:e.pointerType==='pen'?(e.pressure||.35):.5,tiltX:e.tiltX||0,tiltY:e.tiltY||0}}
+function jitter(n){return(Math.random()-.5)*n}
+function dot(x,y,r,alpha){ctx.globalAlpha=alpha;ctx.beginPath();ctx.arc(x,y,Math.max(.25,r),0,Math.PI*2);ctx.fill()}
+function strokeSegment(a,b,p){const info=materialInfo[material],pressure=Math.max(.035,Math.min(1,p.pressure||.35)),base=Number($('size').value),opacity=Number($('opacity').value)/100,dist=Math.hypot(b.x-a.x,b.y-a.y),tilt=Math.min(1,(Math.abs(p.tiltX)+Math.abs(p.tiltY))/100);
+let width=base*info.width*(.18+pressure*1.18);if(material==='ink'||material==='pencil'||material==='graphite')width*=.45+pressure;if(tilt&&(material==='chalk'||material==='pastel'||material==='charcoal'))width*=1+tilt*.55;
+ctx.save();ctx.globalCompositeOperation=tool==='eraser'?'destination-out':(material==='pencil'||material==='graphite'||material==='charcoal'?'multiply':'source-over');ctx.strokeStyle=tool==='eraser'?'#000':color;ctx.fillStyle=ctx.strokeStyle;ctx.lineCap='round';ctx.lineJoin='round';
+if(tool==='eraser'){ctx.globalAlpha=1;ctx.lineWidth=base*2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore();return}
+if(material==='watercolor'){ctx.globalAlpha=opacity*.22*pressure;ctx.lineWidth=width*2.5;ctx.shadowColor=color;ctx.shadowBlur=width*1.4;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo((a.x+b.x)/2+jitter(2),(a.y+b.y)/2+jitter(2),b.x,b.y);ctx.stroke();ctx.shadowBlur=0;for(let i=0;i<Math.max(2,dist/5);i++)dot(a.x+(b.x-a.x)*Math.random(),a.y+(b.y-a.y)*Math.random(),Math.random()*width*.8,opacity*.035); 
+}else if(material==='oil'){ctx.globalAlpha=opacity*.85;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo((a.x+b.x)/2+jitter(width*.12),(a.y+b.y)/2+jitter(width*.12),b.x,b.y);ctx.stroke();ctx.globalAlpha=opacity*.2;ctx.lineWidth=Math.max(.5,width*.12);for(let k=-2;k<=2;k++){ctx.beginPath();ctx.moveTo(a.x+jitter(1)+k*width*.13,a.y+jitter(1));ctx.lineTo(b.x+k*width*.13,b.y+jitter(1));ctx.stroke()}
+}else if(material==='acrylic'||material==='gouache'){ctx.globalAlpha=opacity*(material==='gouache'?.8:.95);ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.globalAlpha=opacity*.12;for(let i=0;i<Math.max(2,dist/4);i++)dot(a.x+(b.x-a.x)*Math.random(),a.y+(b.y-a.y)*Math.random(),Math.random()*width*.18,.7*opacity)
+}else if(material==='ink'){ctx.globalAlpha=opacity;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2,b.x,b.y);ctx.stroke()
+}else{const factor=material==='chalk'?1.8:material==='pastel'?1.35:material==='charcoal'?1.5:1;ctx.globalAlpha=opacity*(material==='pencil'?.55:material==='graphite'?.68:material==='charcoal'?.5:.58);ctx.lineWidth=width*factor;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();const specks=Math.max(2,Math.floor(dist*(material==='pencil'?1.1:2.2)));for(let i=0;i<specks;i++){const t=Math.random(),x=a.x+(b.x-a.x)*t+jitter(width*1.5),y=a.y+(b.y-a.y)*t+jitter(width*1.5),rad=Math.random()*Math.max(1,width*.22);dot(x,y,rad,opacity*(material==='pencil'?.18:.3))}}
+ctx.restore()}
+function start(e){if(e.button!==undefined&&e.button!==0)return;e.preventDefault();art.setPointerCapture(e.pointerId);drawing=true;snapshot();prev=point(e);lastPoint=prev;const p=prev;strokeSegment(p,{x:p.x+.01,y:p.y+.01},p)}
+function move(e){if(!drawing)return;e.preventDefault();const next=point(e);const mid={x:(prev.x+next.x)/2,y:(prev.y+next.y)/2};strokeSegment(prev,mid,next);prev=mid;lastPoint=next}
+function end(e){if(!drawing)return;drawing=false;prev=null;lastPoint=null;if(e&&art.hasPointerCapture(e.pointerId))art.releasePointerCapture(e.pointerId)}
+art.addEventListener('pointerdown',start);art.addEventListener('pointermove',move);art.addEventListener('pointerup',end);art.addEventListener('pointercancel',end);art.addEventListener('lostpointercapture',()=>{drawing=false;prev=null});
+$('undo').addEventListener('click',()=>{if(!history.length)return;redo.push(ctx.getImageData(0,0,art.width,art.height));ctx.putImageData(history.pop(),0,0)});
+$('redo').addEventListener('click',()=>{if(!redo.length)return;history.push(ctx.getImageData(0,0,art.width,art.height));ctx.putImageData(redo.pop(),0,0)});
+document.addEventListener('keydown',e=>{if(e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement||e.target instanceof HTMLTextAreaElement)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();$('redo').click()}});
+$('clear').addEventListener('click',()=>{if(!confirm('Начать новый рисунок?'))return;snapshot();ctx.clearRect(0,0,art.width,art.height);tell('Чистый холст ждёт твою идею!')});
+$('save').addEventListener('click',()=>{const out=document.createElement('canvas');out.width=art.width;out.height=art.height;const o=out.getContext('2d');o.drawImage(paper,0,0);o.drawImage(art,0,0);out.toBlob(blob=>{if(!blob){tell('Не удалось создать PNG');return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='моя-картина-'+new Date().toISOString().slice(0,10)+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);tell('Картина сохранена в PNG!')},'image/png')});
+new ResizeObserver(resize).observe(easel);resize();setColor(color);chooseMaterial('oil');tell('Добро пожаловать! Выбери материал и твори ✨');
 })();
-</script>
-</body>
-</html>
+</script></body></html>
