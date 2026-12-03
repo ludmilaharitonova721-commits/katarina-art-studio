@@ -40,7 +40,8 @@
 <button class="drawer-item" data-category="gallery"><span class="emoji">🖼️</span><span><b>Мои рисунки</b><small>Сохранённые работы</small></span></button>
 </nav></aside>
 <section class="tool-settings" id="toolSettings" aria-live="polite"><div class="settings-head"><strong id="settingsTitle">Кисти — выбери форму</strong><small id="settingsHint">Нажми на карточку с примером мазка</small></div><div class="option-row" id="toolOptions"></div><div class="setting-controls" id="settingControls"></div></section>
-\n<section class="materials"><div class="sectionhead"><strong>Выбери художественный материал</strong><span>У каждого — свой характер и фактура</span></div><div class="material-grid" id="materials">
+
+<section class="materials"><div class="sectionhead"><strong>Выбери художественный материал</strong><span>У каждого — свой характер и фактура</span></div><div class="material-grid" id="materials">
  <button class="material active" data-material="oil"><b>🖼 Масло</b><small>густые живые мазки</small></button>
  <button class="material" data-material="watercolor"><b>💧 Акварель</b><small>прозрачные заливки</small></button>
  <button class="material" data-material="ink"><b>✒ Тушь</b><small>чёткая линия пера</small></button>
@@ -125,6 +126,7 @@ function renderSettings(){const box=$('settingControls');box.innerHTML='';const 
 function openDrawer(open){$('toolDrawer').classList.toggle('open',open);$('drawerBackdrop').classList.toggle('open',open);$('toolDrawer').setAttribute('aria-hidden',String(!open));$('menuToggle').setAttribute('aria-expanded',String(open))}
 $('menuToggle').addEventListener('click',()=>openDrawer(true));$('closeDrawer').addEventListener('click',()=>openDrawer(false));$('drawerBackdrop').addEventListener('click',()=>openDrawer(false));document.querySelectorAll('.drawer-item').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category;document.querySelectorAll('.drawer-item').forEach(x=>x.classList.toggle('active',x===b));if(category==='palette'){$('customColor').focus();tell('Выбери цвет в палитре под холстом')}else if(category==='layers'||category==='gallery'){tell(category==='layers'?'Панель слоёв будет добавлена следующим этапом':'Галерея появится вместе с сохранением проектов')}else if(category==='sketch'){material='graphite';tool='brush'}else if(category==='pencil'){material='pencil';tool='brush'}else if(category==='pen'){material='ink';tool='brush'}else if(category==='eraser'){tool='eraser'}else{tool='brush'}document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('active',x.dataset.tool===tool));openDrawer(false);renderToolOptions()}));
 renderToolOptions();
-\nnew ResizeObserver(resize).observe(easel);resize();setColor(color);chooseMaterial('oil');tell('Добро пожаловать! Выбери материал и твори ✨');
+
+new ResizeObserver(resize).observe(easel);resize();setColor(color);chooseMaterial('oil');tell('Добро пожаловать! Выбери материал и твори ✨');
 })();
 </script></body></html>
