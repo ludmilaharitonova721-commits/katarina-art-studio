@@ -3,6 +3,7 @@ name: Build Katarina Art Studio for Windows
 on:
   push:
     branches:
+      - main
       - feature/studio-tool-drawer-ui
   workflow_dispatch:
 
@@ -33,10 +34,10 @@ jobs:
       - name: Upload Windows files to a draft release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ananas-v1.0.1
-          name: 🍍 Ананасовая палитра — Katarina Art Studio v1.0.1
+          tag_name: ananas-v1.0.2
+          name: 🍍 Ананасовая палитра — Katarina Art Studio v1.0.2
           body: |
-            ## 🍍 Ананасовая палитра — первый настольный выпуск Katarina Art Studio
+            ## 🍍 Ананасовая палитра — обновлённый настольный выпуск Katarina Art Studio
 
             Добро пожаловать в яркую творческую мастерскую Катарина!
 
@@ -49,8 +50,8 @@ jobs:
             - Сохранение проектов и экспорт PNG/JPG.
 
             **Загрузки Windows**
-            - Katarina Art Studio Setup 1.0.0.exe — обычная установка с ярлыком.
-            - Katarina Art Studio 1.0.0.exe — переносимая версия без установки.
+            - Katarina Art Studio Setup 1.0.2.exe — обычная установка с ярлыком.
+            - Katarina Art Studio 1.0.2.exe — переносимая версия без установки.
 
             Сайт: https://ludmilaharitonova721-commits.github.io/katarina-art-studio/
             Репозиторий: https://github.com/ludmilaharitonova721-commits/katarina-art-studio
