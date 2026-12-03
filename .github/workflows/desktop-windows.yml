@@ -66,6 +66,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Publish release after assets are uploaded
-        run: gh release edit ananas-v1.0.1 --draft=false --prerelease
+        run: gh release edit ananas-v1.0.2 --draft=false --prerelease
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
