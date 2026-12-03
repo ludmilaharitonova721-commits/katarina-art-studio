@@ -30,11 +30,11 @@ jobs:
           path: dist/*.exe
           if-no-files-found: error
           retention-days: 30
-      - name: Publish downloadable Windows build
+      - name: Upload Windows files to a draft release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ananas-v1.0.0
-          name: 🍍 Ананасовая палитра — Katarina Art Studio v1.0.0
+          tag_name: ananas-v1.0.1
+          name: 🍍 Ананасовая палитра — Katarina Art Studio v1.0.1
           body: |
             ## 🍍 Ананасовая палитра — первый настольный выпуск Katarina Art Studio
 
@@ -57,7 +57,14 @@ jobs:
 
             Это первый предварительный настольный выпуск. Пожалуйста, сообщайте об ошибках через Issues репозитория.
 
-            **Теги:** #KatarinaArtStudio #digitalart #drawing #creative #artstudio #Windows #Electron #PWA
+            **Теги:** #KatarinaArtStudio #AnanasEdition #digitalart #drawing #creative #artstudio #Windows #Electron #PWA
+          draft: true
           prerelease: true
           generate_release_notes: false
           files: dist/*.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish release after assets are uploaded
+        run: gh release edit ananas-v1.0.1 --draft=false --prerelease
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
