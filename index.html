@@ -72,7 +72,7 @@ function point(e){const r=art.getBoundingClientRect();return{x:e.clientX-r.left,
 function jitter(n){return(Math.random()-.5)*n}
 function dot(x,y,r,alpha){ctx.globalAlpha=alpha;ctx.beginPath();ctx.arc(x,y,Math.max(.25,r),0,Math.PI*2);ctx.fill()}
 function strokeSegment(a,b,p){const info=materialInfo[material],pressure=Math.max(.035,Math.min(1,p.pressure||.35)),base=Number($('size').value),opacity=Number($('opacity').value)/100,dist=Math.hypot(b.x-a.x,b.y-a.y),tilt=Math.min(1,(Math.abs(p.tiltX)+Math.abs(p.tiltY))/100);
-let width=base*info.width*(.18+pressure*1.18);if(material==='ink'||material==='pencil'||material==='graphite')width*=.45+pressure;
+let width=base*info.width*(.18+pressure*1.18);if(material==='ink'||material==='pencil'||material==='graphite')width*=.45+pressure;if(tilt&&(material==='chalk'||material==='pastel'||material==='charcoal'))width*=1+tilt*.55;
 ctx.save();ctx.globalCompositeOperation=tool==='eraser'?'destination-out':(material==='pencil'||material==='graphite'||material==='charcoal'?'multiply':'source-over');ctx.strokeStyle=tool==='eraser'?'#000':color;ctx.fillStyle=ctx.strokeStyle;ctx.lineCap='round';ctx.lineJoin='round';
 if(tool==='eraser'){ctx.globalAlpha=1;ctx.lineWidth=base*2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore();return}
 if(material==='watercolor'){ctx.globalAlpha=opacity*.22*pressure;ctx.lineWidth=width*2.5;ctx.shadowColor=color;ctx.shadowBlur=width*1.4;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo((a.x+b.x)/2+jitter(2),(a.y+b.y)/2+jitter(2),b.x,b.y);ctx.stroke();ctx.shadowBlur=0;for(let i=0;i<Math.max(2,dist/5);i++)dot(a.x+(b.x-a.x)*Math.random(),a.y+(b.y-a.y)*Math.random(),Math.random()*width*.8,opacity*.035); 
