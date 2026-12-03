@@ -108,22 +108,23 @@
   $('paper').addEventListener('change', () => { paperCtx.fillStyle = $('paper').value; paperCtx.fillRect(0, 0, paper.width, paper.height); });
   function position(event) { const rect = art.getBoundingClientRect(); return { x: (event.clientX - rect.left) * art.width / rect.width, y: (event.clientY - rect.top) * art.height / rect.height }; }
   function start(event) { if (event.button !== undefined && event.button !== 0) return; event.preventDefault(); art.setPointerCapture(event.pointerId); drawing = true; saveState(); previous = position(event); artCtx.beginPath(); artCtx.moveTo(previous.x, previous.y); artCtx.lineTo(previous.x + 0.01, previous.y + 0.01); paint(); }
-  function paint() {
+  function paint(rawPressure = 0.5) {
     const material = $('material').value;
+    const pressure = tool === 'eraser' ? 1 : Math.max(0.25, Math.min(1, rawPressure || 0.5));
     artCtx.save(); artCtx.globalCompositeOperation = tool === 'eraser' ? 'destination-out' : (material === 'pencil' || material === 'charcoal' || material === 'watercolor' ? 'multiply' : 'source-over');
-    artCtx.globalAlpha = Number($('opacity').value) / 100 * (material === 'watercolor' ? 0.22 : material === 'pencil' ? 0.55 : 1);
+    artCtx.globalAlpha = Number($('opacity').value) / 100 * (material === 'watercolor' ? 0.22 : material === 'pencil' ? 0.55 : 1) * pressure;
     artCtx.strokeStyle = tool === 'eraser' ? '#000' : color; artCtx.fillStyle = artCtx.strokeStyle;
-    artCtx.lineWidth = Number($('size').value) * (material === 'watercolor' ? 1.8 : 1); artCtx.lineCap = 'round'; artCtx.lineJoin = 'round'; artCtx.stroke();
+    artCtx.lineWidth = Number($('size').value) * (material === 'watercolor' ? 1.8 : 1) * pressure; artCtx.lineCap = 'round'; artCtx.lineJoin = 'round'; artCtx.stroke();
     if (previous) { artCtx.beginPath(); artCtx.arc(previous.x, previous.y, artCtx.lineWidth / 2, 0, Math.PI * 2); artCtx.fill(); }
     artCtx.restore();
   }
   art.addEventListener('pointerdown', start);
-  art.addEventListener('pointermove', event => { if (!drawing) return; event.preventDefault(); const next = position(event); artCtx.beginPath(); artCtx.moveTo(previous.x, previous.y); artCtx.lineTo(next.x, next.y); previous = next; paint(); });
+  art.addEventListener('pointermove', event => { if (!drawing) return; event.preventDefault(); const next = position(event); artCtx.beginPath(); artCtx.moveTo(previous.x, previous.y); artCtx.lineTo(next.x, next.y); previous = next; paint(event.pointerType === 'pen' ? event.pressure : 0.5); });
   function end(event) { if (!drawing) return; drawing = false; previous = null; if (event && art.hasPointerCapture(event.pointerId)) art.releasePointerCapture(event.pointerId); }
   art.addEventListener('pointerup', end); art.addEventListener('pointercancel', end); art.addEventListener('lostpointercapture', () => { drawing = false; previous = null; });
   $('undo').addEventListener('click', () => { if (!history.length) return; redo.push(artCtx.getImageData(0, 0, art.width, art.height)); artCtx.putImageData(history.pop(), 0, 0); });
   $('redo').addEventListener('click', () => { if (!redo.length) return; history.push(artCtx.getImageData(0, 0, art.width, art.height)); artCtx.putImageData(redo.pop(), 0, 0); });
-  document.addEventListener('keydown', event => { const target = event.target; if (target instanceof HTMLInputElement || target instanceof HTMLSelectElement) return; if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') { event.preventDefault(); $(event.shiftKey ? 'redo' : 'undo').click(); } else if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'y') { event.preventDefault(); $('redo').click(); } });
+  document.addEventListener('keydown', event => { const target = event.target; if (target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement) return; if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') { event.preventDefault(); $(event.shiftKey ? 'redo' : 'undo').click(); } else if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'y') { event.preventDefault(); $('redo').click(); } });
   $('clear').addEventListener('click', () => { if (!confirm('Очистить рисунок?')) return; saveState(); artCtx.clearRect(0, 0, art.width, art.height); tell('Холст очищен'); });
   $('save').addEventListener('click', () => { const output = document.createElement('canvas'); output.width = art.width; output.height = art.height; const ctx = output.getContext('2d'); ctx.drawImage(paper, 0, 0); ctx.drawImage(art, 0, 0); output.toBlob(blob => { if (!blob) { tell('Не удалось создать PNG'); return; } const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = `моя-картина-${new Date().toISOString().slice(0, 10)}.png`; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); tell('Картина сохранена'); }, 'image/png'); });
   resize(); setColor(color); tell('Добро пожаловать в мастерскую!');
